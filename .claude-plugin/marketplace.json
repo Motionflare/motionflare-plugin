@@ -1,0 +1,15 @@
+{
+  "name": "motionflare",
+  "description": "Motionflare: turn a website URL into an on-brand launch video, then revise and export it from chat.",
+  "owner": {
+    "name": "Motionflare",
+    "url": "https://motionflare.ai"
+  },
+  "plugins": [
+    {
+      "name": "motionflare",
+      "source": "./",
+      "description": "Turn a website URL into an on-brand launch video, then revise and export it from chat."
+    }
+  ]
+}

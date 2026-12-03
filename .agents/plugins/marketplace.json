@@ -1,0 +1,12 @@
+{
+  "name": "motionflare",
+  "interface": { "displayName": "Motionflare" },
+  "plugins": [
+    {
+      "name": "motionflare",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Creativity"
+    }
+  ]
+}

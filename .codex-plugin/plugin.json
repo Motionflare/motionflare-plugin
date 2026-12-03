@@ -1,0 +1,26 @@
+{
+  "name": "motionflare",
+  "version": "1.0.0",
+  "description": "Turn a website URL into an on-brand launch video, then revise and export it from chat.",
+  "author": { "name": "Motionflare", "url": "https://motionflare.ai" },
+  "homepage": "https://motionflare.ai/mcp",
+  "repository": "https://github.com/Motionflare/motionflare-plugin",
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Motionflare",
+    "shortDescription": "Launch videos from a URL",
+    "longDescription": "Turn a website URL into an on-brand launch video, then revise and export it from chat. Motionflare reads your site and uses its real logo, colors, copy and screenshots. Your assistant tells you the price and asks before it spends any credits.",
+    "developerName": "Motionflare",
+    "category": "Creativity",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "websiteURL": "https://motionflare.ai",
+    "supportURL": "https://motionflare.ai/contact",
+    "privacyPolicyURL": "https://motionflare.ai/privacy",
+    "termsOfServiceURL": "https://motionflare.ai/terms",
+    "defaultPrompt": ["Make a 15-second launch video for https://example.com"],
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  }
+}

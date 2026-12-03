@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "motionflare": { "type": "http", "url": "https://api.motionflare.ai/mcp" }
+  }
+}

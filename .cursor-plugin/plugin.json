@@ -1,0 +1,11 @@
+{
+  "name": "motionflare",
+  "version": "1.0.0",
+  "description": "Turn a website URL into an on-brand launch video, then revise and export it from chat.",
+  "author": { "name": "Motionflare" },
+  "homepage": "https://motionflare.ai/mcp",
+  "repository": "https://github.com/Motionflare/motionflare-plugin",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "mcpServers": "./.mcp.json"
+}

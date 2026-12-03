@@ -1,0 +1,11 @@
+{
+  "name": "motionflare",
+  "version": "1.0.0",
+  "description": "Turn a website URL into an on-brand launch video, then revise and export it from chat.",
+  "mcpServers": {
+    "motionflare": {
+      "type": "http",
+      "url": "https://api.motionflare.ai/mcp"
+    }
+  }
+}

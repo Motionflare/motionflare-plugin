@@ -1,0 +1,15 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.motionflare/motionflare",
+  "title": "Motionflare",
+  "description": "Turn a website URL into an on-brand launch video, then revise and export it from chat.",
+  "version": "1.0.0",
+  "websiteUrl": "https://motionflare.ai/mcp",
+  "icons": [
+    { "src": "https://motionflare.ai/icons/icon-512.png", "mimeType": "image/png", "sizes": ["512x512"] },
+    { "src": "https://motionflare.ai/logo.svg", "mimeType": "image/svg+xml" }
+  ],
+  "remotes": [
+    { "type": "streamable-http", "url": "https://api.motionflare.ai/mcp" }
+  ]
+}
