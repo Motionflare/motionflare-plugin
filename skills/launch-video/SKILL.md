@@ -57,7 +57,7 @@ Read references/channels.md for more on channels, words, motion and sound.
 
 - `create_video`, `revise_video`, `reformat_video` and `export_video` spend the user's Motionflare credits.
 - Call them without `max_credits` first: they answer with the price and do nothing. Some apps show the user a confirmation form instead, which the user answers directly.
-- Tell the user the price (and the balance when given) together with the settings the answer lists: length, aspect ratio, on-screen language, voice-over (and the language it speaks) and model. Ask whether to change any; the on-screen language left out is the account's last one, which may not be the one they want. The voice-over speaks the on-screen language unless `voice_language` says otherwise. Wait for a yes, then call again with the settings they chose and exactly that price as `max_credits`. "Just make it" skips creative questions, never the price.
+- Tell the user the price (and the balance when given) together with the settings the answer lists: length, aspect ratio, on-screen language, voice-over and model. Ask whether to change any; the on-screen language left out is the account's last one, which may not be the one they want. Wait for a yes, then call again with the settings they chose and exactly that price as `max_credits`. "Just make it" skips creative questions, never the price.
 - Never pass a `max_credits` the user has not agreed to. If a call answers `price_changed`, give the user the new price and ask again.
 - Short of credits, or a plan without export: say so and share `plans_url` as information. Never push a purchase.
 - `quote_video` answers "what would it cost" without doing anything.
@@ -118,12 +118,6 @@ Read references/revisions.md for phrasings that work, what each does, and what c
 - Every change shoots the whole film again, priced like a new one, price first. Two ways:
   - Let Motionflare plan it: `revise_video` writes the change up first, free; `get_video` shows it as `film_change`. Read it to the user, then `confirm_film_change` makes it.
   - Change it yourself: `get_video` shows the film's `shot_list`. Change what the user asked for, keep the rest as it is, and send it to `reshoot_film` with the request in the user's words as `change`.
-
-## 11. Saved brands
-
-- Anyone making videos for several clients keeps each client's brand on Motionflare: logo, colors, fonts, house rules (what every video must or must not say or show) and their own pictures. `list_brands` shows them. A video made from a website saves that site's brand by itself.
-- A video for one of them: pass its `brand_id` to `create_video` or `create_film`. With no url or brief, the video is about the brand's website. A link to a saved brand's website picks that brand by itself; `brand_id` "none" leaves it out. The price answer names the brand: read it to the user with the other settings.
-- `save_brand` saves a new brand (paid plans) from its website or a name, or changes one: name, description, house rules, colors (all four) or its website. A new website is read again, and what the user set by hand stays. A change reaches the videos made after it, never finished ones.
 
 ## Do not promise
 
