@@ -1,6 +1,6 @@
 # Changes that land
 
-A change message costs a small fee to read, plus the seconds of video it rewrites. A change aimed at one part costs less than "make it better". A change that needs a whole new video comes back as an offer, priced like a new video, which the user confirms at `watch_url`.
+A change message costs a small fee to read, plus the seconds of video it rewrites. A change aimed at one part costs less than "make it better". A change that needs a whole new video comes back as an offer, priced like a new video (`video_change` in `get_video`), made only through `confirm_video_change`. Swapping words with `edit_text` and going back with `restore_version` are free.
 
 ## The user says, you send
 
@@ -9,9 +9,9 @@ A change message costs a small fee to read, plus the seconds of video it rewrite
 | "The opening is too fast" | "Slow the opening section to half speed" | Plays that section slower; it may not reach its last frame. For a calmer opening that still lands, send "Make the opening calmer and let the headline land." |
 | "The product part drags" | "Speed up the product section to 1.5x" | Plays it faster; it finishes early and holds. |
 | "The ending is too abrupt" | "Hold the end card longer" | The end card moves faster and rests longer; the video keeps its length. |
-| "Make it 20 seconds" | "Make the video 20 seconds long", on its own | Stretches the video to the new length. |
+| "Make it 20 seconds" | "Make the video 20 seconds long", on its own | Offers to make it again at that length, keeping what it has (`video_change`). |
 | "Use our green" | "Use #1DB954 as the main accent and keep the background #FFFFFF" | Recolors the whole video. Ask for the hex code. |
-| "Change the button text" | "Change 'Start free' to 'Try it free'" | Swaps the words in place. |
+| "Change the button text" | Not a message: `edit_text` with old_text "Start free", new_text "Try it free" | Swaps the words in place, free. |
 | "The hook is weak" | "Rewrite the opening line to say: '<the user's words>'" | Rewrites that section. |
 | "We need it in Spanish" | "Put the on-screen text in Spanish" | Translates the words on screen. |
 | "Bigger logo at the end" | "Make the logo bigger on the end card" | Rewrites the end card. |
@@ -24,11 +24,11 @@ A change message costs a small fee to read, plus the seconds of video it rewrite
 | "Don't use that screenshot" | "Stop using the homepage screenshot" | Leaves it out from now on and rewrites where it appeared. |
 | "The features part feels static" | "Add movement to the features section" | Rewrites that section. |
 | "Something glitches at 6 seconds" | "Fix the glitch around 0:06" | Rewrites the section at that time. |
-| "Undo that" | "Undo the last change" | Reverses it from the change history. |
+| "Undo that" | Not a message: `restore_version` with the version before (`get_video` lists them) | Brings that cut back, free. |
 
 ## Comes back as an offer to remake
 
-"More cinematic overall", "a faster tempo overall", "add a section about X", "a different concept or story", "start over". On a narrated video, changing the spoken words, the voice or the length is also a remake. The offer names the price; nothing is charged until the user confirms it at `watch_url`.
+"More cinematic overall", "a faster tempo overall", "add a section about X", "a different concept or story", "start over". On a narrated video, changing the spoken words, the voice or the length is also a remake. `get_video` shows the offer as `video_change` with its price; nothing is charged until `confirm_video_change`, after the user agrees.
 
 ## Not a chat change, but another tool does it
 
@@ -38,7 +38,7 @@ A change message costs a small fee to read, plus the seconds of video it rewrite
 
 ## Cannot be done from the chat
 
-- Fonts, a narrator voice, a silent video, the user's own music track.
+- Fonts, or a silent video. A narrator voice and the user's own music are chosen when the video is made (`create_video`'s `voice` and `music_id`).
 - Recoloring the logo or screenshots.
 
 ## Diagnose before you send

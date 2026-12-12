@@ -55,9 +55,9 @@ Read references/channels.md for more on channels, words, motion and sound.
 
 ## 3. The price, every time
 
-- `create_video`, `revise_video`, `reformat_video` and `export_video` spend the user's Motionflare credits.
+- `create_video`, `revise_video`, `confirm_video_change`, `retry_video`, `reformat_video` and `export_video` spend the user's Motionflare credits.
 - Call them without `max_credits` first: they answer with the price and do nothing. Some apps show the user a confirmation form instead, which the user answers directly.
-- Tell the user the price (and the balance when given) together with the settings the answer lists: length, aspect ratio, on-screen language, voice-over (and the language it speaks) and model. Ask whether to change any; the on-screen language left out is the account's last one, which may not be the one they want. The voice-over speaks the on-screen language unless `voice_language` says otherwise. Wait for a yes, then call again with the settings they chose and exactly that price as `max_credits`. "Just make it" skips creative questions, never the price.
+- Tell the user the price (and the balance when given) together with the settings the answer lists: length, aspect ratio, on-screen language, voice-over (the language it speaks and its voice; `voices` lists the others), captions, music, style and model. Ask whether to change any; the on-screen language left out is the account's last one, which may not be the one they want. The voice-over speaks the on-screen language unless `voice_language` says otherwise. Wait for a yes, then call again with the settings they chose and exactly that price as `max_credits`. "Just make it" skips creative questions, never the price.
 - Never pass a `max_credits` the user has not agreed to. If a call answers `price_changed`, give the user the new price and ask again.
 - Short of credits, or a plan without export: say so and share `plans_url` as information. Never push a purchase.
 - `quote_video` answers "what would it cost" without doing anything.
@@ -67,6 +67,7 @@ Read references/channels.md for more on channels, words, motion and sound.
 - A video takes about 5 to 10 minutes, a change a few minutes, an export a minute or two.
 - If the call came back as a task, the app tracks the job itself: its task line shows each step as it happens, and the finished video comes back when it is done. Tell the user that, and keep the link for the finished video.
 - Otherwise, tell the user they do not have to wait in the chat (the watch link shows the progress), and check with `get_video` no more often than `poll_after_sec`.
+- A video that failed or is paused (`failed`, `needs_attention`): tell the user why, and `retry_video` picks it up where it stopped, price first as above.
 
 ## 5. Delivering
 
@@ -82,7 +83,9 @@ Read references/channels.md for more on channels, words, motion and sound.
 - Say what changes and what stays: "Only the end card: change the line to 'Start free today'. Keep everything else."
 - Give colors as hex codes and new words in quotes.
 - Send a length change in a message of its own.
-- Several small notes can share one message. A different concept, story or tempo, or a new section, comes back as an offer to remake the whole video, priced like a new one, which the user confirms at `watch_url`.
+- Several small notes can share one message. A different concept, story or tempo, a new section or a new length comes back as an offer to remake the whole video, priced like a new one: `get_video` shows it as `video_change`. Read it to the user with its price; `confirm_video_change` makes it once they agree.
+- A few words on screen (a typo, a name, a price, a button): `edit_text` swaps them free and at once. Take the words exactly as `on_screen_text` in `get_video` lists them.
+- Back to an earlier cut: `get_video` lists `versions`; `restore_version` brings one back, free, as the newest version.
 - A different product or topic is a new video: use `create_video`.
 
 Read references/revisions.md for phrasings that work, what each does, and what costs more.
@@ -106,6 +109,7 @@ Read references/revisions.md for phrasings that work, what each does, and what c
   - `import_image` with a public link straight to the image file. Works in any app.
   - `create_upload` when you can send a file over HTTP yourself (a terminal): give each file's size in bytes in `sizes`, then PUT each file, unchanged, to its `upload_url` with the same Content-Type.
 - Pass the `image_id`s in `images` to `create_video`, or to `revise_video` to add them to a finished video as shots.
+- Their own music under a new video (paid plans): where you can send a file yourself, `upload_music` gives an upload URL; PUT the MP3, WAV or M4A to it, then pass its `music_id` to `create_video`. The video is cut to the track's beat instead of getting an original score.
 - PNG, JPEG or WebP, up to 10 MB each and 10 per video. An SVG logo has to be saved as PNG first. Every image is checked before it is used, and one that fails the check is left out.
 - In ChatGPT, an image the user attached goes to `import_image` as `file`. In Claude's apps, `upload_images` shows a card where the user picks files from their computer; their image_ids come back in the conversation. Anywhere else, ask for a public link to each image.
 
@@ -123,11 +127,11 @@ Read references/revisions.md for phrasings that work, what each does, and what c
 
 - Anyone making videos for several clients keeps each client's brand on Motionflare: logo, colors, fonts, house rules (what every video must or must not say or show) and their own pictures. `list_brands` shows them. A video made from a website saves that site's brand by itself.
 - A video for one of them: pass its `brand_id` to `create_video` or `create_film`. With no url or brief, the video is about the brand's website. A link to a saved brand's website picks that brand by itself; `brand_id` "none" leaves it out. The price answer names the brand: read it to the user with the other settings.
-- `save_brand` saves a new brand (paid plans) from its website or a name, or changes one: name, description, house rules, colors (all four) or its website. A new website is read again, and what the user set by hand stays. A change reaches the videos made after it, never finished ones.
+- `save_brand` saves a new brand (paid plans) from its website or a name, or changes one: name, description, house rules, colors (all four), its website, its logo (`logo`, an image_id) or more of its own pictures (`pictures`). A new website is read again, and what the user set by hand stays. A change reaches the videos made after it, never finished ones.
 
 ## Do not promise
 
-- A font that is not on Google Fonts, a chosen narrator voice, a silent video, or the user's own music track: none of these can be changed from the chat. A Google Fonts typeface can.
+- A font that is not on Google Fonts, or a silent video: neither can be changed from the chat. A Google Fonts typeface can. The narrator's voice and the user's own track are chosen when the video is made (`voice`, `music_id`), not changed afterwards.
 - Recoloring the logo or screenshots.
 - Footage, avatars or screen recordings.
 - Any number, customer, quote or claim the user did not give.
